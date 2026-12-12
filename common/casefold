@@ -131,17 +131,17 @@ _casefold_check_exact_name()
 
 _casefold_set_attr()
 {
-	$CHATTR_PROG +F "${1}"
+	$XFS_IO_PROG -c "chattr +F" "${1}"
 }
 
 _casefold_unset_attr()
 {
-	$CHATTR_PROG -F "${1}"
+	$XFS_IO_PROG -c "chattr -F" "${1}"
 }
 
 _casefold_lsattr_dir()
 {
-	if $LSATTR_PROG -ld "${1}" | grep -q Casefold ; then
+	if $XFS_IO_PROG -c "lsattr -v" "${1}" | grep -q casefold ; then
 		echo "${1} Casefold"
 	else
 		echo "${1}"
